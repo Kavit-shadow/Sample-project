@@ -581,22 +581,22 @@ elif st.session_state.page == "manual":
     with ta_col2:
         man_amount = st.number_input("Amount ($)", value=0.0, step=0.01, format="%.2f", key="man_amount")
 
-    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
-    st.markdown(
-        f'<div style="font-size:0.95rem;font-weight:700;color:{c["accent2"]};'
-        f'font-family:Poppins,sans-serif;margin-bottom:10px;">V1 – V28 PCA Features</div>',
-        unsafe_allow_html=True
-    )
+    # st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+    # st.markdown(
+    #     f'<div style="font-size:0.95rem;font-weight:700;color:{c["accent2"]};'
+    #     f'font-family:Poppins,sans-serif;margin-bottom:10px;">V1 – V28 PCA Features</div>',
+    #     unsafe_allow_html=True
+    # )
 
-    # ── V1–V28 in a 4-column grid ─────────────────────────────────────────────
-    v_vals = {}
-    v_features = [f'V{i}' for i in range(1, 29)]
-    rows = [v_features[i:i+4] for i in range(0, 28, 4)]
-    for row in rows:
-        cols = st.columns(4)
-        for col, feat in zip(cols, row):
-            with col:
-                v_vals[feat] = st.number_input(feat, value=0.0, format="%.6f", key=f"man_{feat}")
+    # # ── V1–V28 in a 4-column grid ─────────────────────────────────────────────
+    # v_vals = {}
+    # v_features = [f'V{i}' for i in range(1, 29)]
+    # rows = [v_features[i:i+4] for i in range(0, 28, 4)]
+    # for row in rows:
+    #     cols = st.columns(4)
+    #     for col, feat in zip(cols, row):
+    #         with col:
+    #             v_vals[feat] = st.number_input(feat, value=0.0, format="%.6f", key=f"man_{feat}")
 
     st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
 
@@ -609,7 +609,9 @@ elif st.session_state.page == "manual":
         scaled_amt = float(scaler.transform([[man_amount]])[0][0])
 
         # Build feature row in the exact order the model was trained on
-        row_data = {feat: v_vals[feat] for feat in v_features}
+        # row_data = {feat: v_vals[feat] for feat in v_features}
+        # Auto-fill V1–V28 with 0
+        row_data = {f'V{i}': 0.0 for i in range(1, 29)}
         row_data['Time']          = man_time
         row_data['scaled_amount'] = scaled_amt
 
